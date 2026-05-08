@@ -227,3 +227,9 @@ echo "ngs-pipeline" >> "${ETC_DIR}"/installed-repo.txt
 
 source ${CURDIR}/mhap_install.sh 
 echo "MicroHaps" >> "${ETC_DIR}"/installed-repo.txt
+
+reload_vvg_profiles
+echo "Initialize enviroment"
+ngs-pl initialize --panel pvvvg-mhap --target wgs
+ngs-pl initialize --panel pf-m4h --target wgs
+ngs-pl initialize --panel pfspotmal-mhap --target wgs
