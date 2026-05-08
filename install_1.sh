@@ -169,15 +169,14 @@ MHAPS_URLREPO="${MHAPS_URLREPO:-https://github.com/vivaxgen/MicroHaps.git}"
 git clone --depth 1 "${MHAPS_URLREPO}" ${ENVS_DIR}/MicroHaps
 
 
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/vvgbox_env_install.sh
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_install.sh
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_install.sh
-
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_dada2.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_env.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
-
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/vvgbox_env_install.sh
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/ngs_pl_install.sh
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/mhap_install.sh
+        
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/mhap_dada2.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/mhap_env.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/ngs_pl_env.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/refs/heads/main/ngs_pl_env.yaml
 
 
 
