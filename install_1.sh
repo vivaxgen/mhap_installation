@@ -169,6 +169,18 @@ MHAPS_URLREPO="${MHAPS_URLREPO:-https://github.com/vivaxgen/MicroHaps.git}"
 git clone --depth 1 "${MHAPS_URLREPO}" ${ENVS_DIR}/MicroHaps
 
 
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/vvgbox_env_install.sh
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_install.sh
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_install.sh
+
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_dada2.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_env.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
+curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
+
+
+
+
 #############################
 ## ENVIRONMENTS
 #############################
@@ -180,6 +192,9 @@ ln -sr ${ENVS_DIR}/ngs-pipeline/etc/bashrc.d/10-ngs-pipeline ${BASHRC_DIR}/
 ln -sr ${ENVS_DIR}/ngs-pipeline/etc/bashrc.d/95-prompt-history ${BASHRC_DIR}/
 
 ln -sr ${ENVS_DIR}/MicroHaps/etc/bashrc.d/50-microhaps ${BASHRC_DIR}/
+
+source $(dirname "$0")/vvgbox_env_install.sh
+echo "vvg-box" >> "${ETC_DIR}"/installed-repo.txt
 
 # prepare activation file
 echo "Preparing activation source file"
@@ -205,19 +220,6 @@ fi
 
 echo "Detecting job/batch scheduler"
 ${ENVS_DIR}/vvg-box/bin/set-snakemake-profile.py
-
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/vvgbox_env_install.sh
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_install.sh
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_install.sh
-
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_dada2.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/mhap_env.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
-curl -LO https://raw.githubusercontent.com/vivaxgen/mhap_installation/ngs_pl_env.yaml
-
-
-source $(dirname "$0")/vvgbox_env_install.sh
-echo "vvg-box" >> "${ETC_DIR}"/installed-repo.txt
 
 source $(dirname "$0")/ngs_pl_install.sh 
 echo "ngs-pipeline" >> "${ETC_DIR}"/installed-repo.txt
