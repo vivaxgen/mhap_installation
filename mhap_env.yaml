@@ -1,0 +1,16 @@
+channels:
+    - conda-forge
+    - bioconda
+dependencies:
+    - "muscle>=5.3"
+    - "vsearch>=2.30"
+    - "mafft>=7.525"
+    - "bedtools>=2.31.1"
+    - pip:
+        - "cutadapt>=5.0"
+        - "tqdm>=4.67"
+        - "seaborn>=0.13"
+        - "igraph>=0.11"
+        - "cstag>=1.1.0"
+        - "scikit-bio>=0.7.0"
+channel_priority: strict
