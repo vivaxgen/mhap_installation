@@ -8,6 +8,8 @@
 
 set -eu
 
+export CURDIR="$(dirname "$(realpath "$0")")"
+
 # run the base.sh
 # Detect the shell from which the script was called
 parent=$(ps -o comm $PPID |tail -1)
@@ -192,7 +194,7 @@ ln -sr ${ENVS_DIR}/ngs-pipeline/etc/bashrc.d/95-prompt-history ${BASHRC_DIR}/
 
 ln -sr ${ENVS_DIR}/MicroHaps/etc/bashrc.d/50-microhaps ${BASHRC_DIR}/
 
-source $(dirname "$0")/vvgbox_env_install.sh
+source ${CURDIR}/vvgbox_env_install.sh
 echo "vvg-box" >> "${ETC_DIR}"/installed-repo.txt
 
 # prepare activation file
@@ -220,8 +222,8 @@ fi
 echo "Detecting job/batch scheduler"
 ${ENVS_DIR}/vvg-box/bin/set-snakemake-profile.py
 
-source $(dirname "$0")/ngs_pl_install.sh 
+source ${CURDIR}/ngs_pl_install.sh 
 echo "ngs-pipeline" >> "${ETC_DIR}"/installed-repo.txt
 
-source $(dirname "$0")/mhap_install.sh 
+source ${CURDIR}/mhap_install.sh 
 echo "MicroHaps" >> "${ETC_DIR}"/installed-repo.txt

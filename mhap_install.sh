@@ -1,6 +1,6 @@
 echo "Installing other dependencies with micromamba"
-micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f $(dirname "$0")/mhap_env.yaml
-micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f $(dirname "$0")/mhap_dada2.yaml
+micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f ${CURDIR}/mhap_env.yaml
+micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f ${CURDIR}/mhap_dada2.yaml
 
 echo "Installing additional R packages"
 

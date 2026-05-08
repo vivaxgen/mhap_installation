@@ -13,7 +13,7 @@ else
 fi
 
 echo "Installing other dependencies with micromamba using ${ENV_FILE}"
-micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f $(dirname "$0")/${ENV_FILE}
+micromamba -vvv -y install -n ${uMAMBA_ENVNAME} -f ${CURDIR}/${ENV_FILE}
 
 
 echo "Installing Clair3 as ngs-pl-clair3 sub-environment"
